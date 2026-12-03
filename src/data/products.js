@@ -1,0 +1,495 @@
+const products = [
+  // === Электроника ===
+  {
+    id: 1,
+    name: 'Apple iPhone 16 Series',
+    category: 'Электроника',
+    brand: 'Apple',
+    price: 89990,
+    oldPrice: 104990,
+    rating: 4.9,
+    reviews: 842,
+    topOfWeek: true,
+    popular: true,
+    isConfigurable: true,
+    image: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1696446701796-da61225697cc?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Новейший флагман Apple с титановым корпусом, революционным чипом A18 Pro, кнопкой Camera Control и профессиональной системой камер 48 МП. Выберите точную модель и объём памяти под ваши задачи.',
+    variants: {
+      models: [
+        { id: '16', label: 'iPhone 16', basePrice: 89990, oldBasePrice: 104990, screen: '6.1" OLED', chip: 'A18' },
+        { id: '16-plus', label: 'iPhone 16 Plus', basePrice: 99990, oldBasePrice: 114990, screen: '6.7" OLED', chip: 'A18' },
+        { id: '16-pro', label: 'iPhone 16 Pro', basePrice: 119990, oldBasePrice: 134990, screen: '6.3" 120Hz ProMotion', chip: 'A18 Pro' },
+        { id: '16-pro-max', label: 'iPhone 16 Pro Max', basePrice: 139990, oldBasePrice: 159990, screen: '6.9" 120Hz ProMotion', chip: 'A18 Pro' },
+      ],
+      storages: [
+        { id: '128', label: '128 ГБ', addPrice: 0, availableFor: ['16', '16-plus', '16-pro'] },
+        { id: '256', label: '256 ГБ', addPrice: 12000, availableFor: ['16', '16-plus', '16-pro', '16-pro-max'] },
+        { id: '512', label: '512 ГБ', addPrice: 28000, availableFor: ['16', '16-plus', '16-pro', '16-pro-max'] },
+        { id: '1tb', label: '1 ТБ', addPrice: 48000, availableFor: ['16-pro', '16-pro-max'] },
+      ],
+      colors: [
+        { id: 'desert', label: 'Пустынный титан', hex: '#c8a98e' },
+        { id: 'natural', label: 'Натуральный титан', hex: '#a8a59e' },
+        { id: 'black', label: 'Чёрный титан', hex: '#232326' },
+        { id: 'white', label: 'Белый титан', hex: '#f2f2ef' },
+      ],
+    },
+    specs: [
+      { label: 'Процессор', value: 'Apple A18 / A18 Pro (3 нм)' },
+      { label: 'Камера', value: '48 МП Fusion + 5× оптический зум' },
+      { label: 'Защита', value: 'Ceramic Shield + IP68' },
+      { label: 'Разъём', value: 'USB-C 10 Гбит/с + MagSafe 25 Вт' },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Apple MacBook Pro M4',
+    category: 'Электроника',
+    brand: 'Apple',
+    price: 169990,
+    oldPrice: 194990,
+    rating: 4.9,
+    reviews: 315,
+    popular: true,
+    isConfigurable: true,
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Профессиональный ноутбук с дисплеем Liquid Retina XDR, мощнейшим чипом M4 и до 24 часов автономной работы. Идеален для монтажа, кода и дизайна.',
+    variants: {
+      models: [
+        { id: 'm4-14', label: 'MacBook Pro 14" M4', basePrice: 169990, oldBasePrice: 194990, screen: '14.2" XDR', chip: 'M4' },
+        { id: 'm4-pro-14', label: 'MacBook Pro 14" M4 Pro', basePrice: 214990, oldBasePrice: 239990, screen: '14.2" XDR', chip: 'M4 Pro' },
+        { id: 'm4-max-16', label: 'MacBook Pro 16" M4 Max', basePrice: 319990, oldBasePrice: 359990, screen: '16.2" XDR', chip: 'M4 Max' },
+      ],
+      storages: [
+        { id: '512', label: '512 ГБ SSD', addPrice: 0, availableFor: ['m4-14', 'm4-pro-14', 'm4-max-16'] },
+        { id: '1tb', label: '1 ТБ SSD', addPrice: 22000, availableFor: ['m4-14', 'm4-pro-14', 'm4-max-16'] },
+        { id: '2tb', label: '2 ТБ SSD', addPrice: 54000, availableFor: ['m4-pro-14', 'm4-max-16'] },
+      ],
+    },
+    specs: [
+      { label: 'Дисплей', value: 'Liquid Retina XDR 120 Гц, 1600 нит' },
+      { label: 'Автономность', value: 'До 24 часов видео' },
+      { label: 'Порты', value: 'Thunderbolt 5, HDMI, MagSafe 3, SDXC' },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Apple Watch Ultra 2',
+    category: 'Электроника',
+    brand: 'Apple',
+    price: 78990,
+    oldPrice: 89990,
+    rating: 4.8,
+    reviews: 274,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Экстремально прочные смарт-часы в корпусе из авиационного титана с яркостью экрана 3000 нит, двухчастотным GPS и до 72 часов работы.',
+    specs: [
+      { label: 'Корпус', value: 'Титан 49 мм, сапфировое стекло' },
+      { label: 'Водозащита', value: 'WR100 (до 40 м дайвинг)' },
+      { label: 'Автономность', value: 'До 36 ч (72 ч в экорежиме)' },
+    ],
+  },
+  {
+    id: 4,
+    name: 'AirPods Max & Studio ANC',
+    category: 'Электроника',
+    brand: 'Apple',
+    price: 54990,
+    oldPrice: 64990,
+    rating: 4.8,
+    reviews: 418,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Полноразмерные наушники премиум-класса с пространственным аудио, активным шумоподавлением нового поколения и портом USB-C для Lossless звука.',
+    specs: [
+      { label: 'Шумоподавление', value: 'Pro-уровень ANC + Прозрачный режим' },
+      { label: 'Разъём', value: 'USB-C с поддержкой Lossless' },
+      { label: 'Батарея', value: 'До 20 часов непрерывного звука' },
+    ],
+  },
+  {
+    id: 5,
+    name: 'AirPods Pro 2 USB-C',
+    category: 'Электроника',
+    brand: 'Apple',
+    price: 22990,
+    oldPrice: 27990,
+    rating: 4.9,
+    reviews: 956,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Внутриканальные наушники на чипе H2 с адаптивным звуком, защитой от пыли и влаги IP54 и кейсом MagSafe с динамиком поиска.',
+    specs: [
+      { label: 'Чип', value: 'Apple H2' },
+      { label: 'Время работы', value: '6 ч + 30 ч с кейсом' },
+      { label: 'Защита', value: 'IP54 (наушники и кейс)' },
+    ],
+  },
+  {
+    id: 6,
+    name: 'Камера Sony Alpha ZV-E10',
+    category: 'Электроника',
+    brand: 'Sony',
+    price: 68990,
+    oldPrice: 79990,
+    rating: 4.7,
+    reviews: 164,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1527814050087-3793815479db?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Беззеркальная камера 4K со сменной оптикой, быстрым автофокусом по глазам и поворотным экраном для блогинга и профессиональной съёмки.',
+    specs: [
+      { label: 'Матрица', value: 'APS-C Exmor CMOS 24.2 МП' },
+      { label: 'Видео', value: '4K HDR без кропа' },
+      { label: 'Байонет', value: 'Sony E-mount' },
+    ],
+  },
+
+  // === Одежда ===
+  {
+    id: 7,
+    name: 'Тренч-куртка Milano',
+    category: 'Одежда',
+    brand: 'StyleLab',
+    price: 11990,
+    oldPrice: 15990,
+    rating: 4.7,
+    reviews: 142,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Структурная куртка из водоотталкивающего габардина. Безупречный крой для деловых встреч и городских прогулок.',
+    specs: [
+      { label: 'Состав', value: '70% хлопок, 30% полиамид' },
+      { label: 'Сезон', value: 'Весна / Осень' },
+    ],
+  },
+  {
+    id: 8,
+    name: 'Худи Heavyweight Oversize',
+    category: 'Одежда',
+    brand: 'UrbanCore',
+    price: 5490,
+    oldPrice: 7290,
+    rating: 4.9,
+    reviews: 523,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Плотное худи из футера 480 г/м² с эффектом варёного хлопка и спущенной линией плеча. Не теряет форму после стирок.',
+    specs: [
+      { label: 'Плотность', value: '480 г/м²' },
+      { label: 'Материал', value: '100% органический хлопок' },
+    ],
+  },
+  {
+    id: 9,
+    name: 'Футболка Architectural Fit',
+    category: 'Одежда',
+    brand: 'Minimalist',
+    price: 2490,
+    oldPrice: 3290,
+    rating: 4.6,
+    reviews: 389,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Идеальная базовая футболка из плотного мерсеризованного хлопка с усиленной горловиной.',
+    specs: [
+      { label: 'Крой', value: 'Relaxed Boxy' },
+      { label: 'Ткань', value: '240 г/м² премиум хлопок' },
+    ],
+  },
+  {
+    id: 10,
+    name: 'Джинсы Selvedge Straight',
+    category: 'Одежда',
+    brand: 'DenimCo',
+    price: 6990,
+    oldPrice: 8990,
+    rating: 4.5,
+    reviews: 201,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Прямые джинсы из японского денима средней посадки с винтажной обработкой и металлической фурнитурой.',
+    specs: [
+      { label: 'Плотность', value: '13.5 oz Selvedge Denim' },
+      { label: 'Посадка', value: 'Straight Fit' },
+    ],
+  },
+
+  // === Обувь ===
+  {
+    id: 11,
+    name: 'Кроссовки Air Velocity',
+    category: 'Обувь',
+    brand: 'RunLab',
+    price: 9490,
+    oldPrice: 12990,
+    rating: 4.8,
+    reviews: 344,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Технологичные кроссовки с карбоновой пластиной в подошве, сеткой Engineered Mesh и максимальным возвратом энергии.',
+    specs: [
+      { label: 'Подошва', value: 'Пена DualFoam + Air Cushion' },
+      { label: 'Вес', value: '245 г (размер 42)' },
+    ],
+  },
+  {
+    id: 12,
+    name: 'Кроссовки Retro Court',
+    category: 'Обувь',
+    brand: 'CourtLine',
+    price: 7490,
+    oldPrice: 9990,
+    rating: 4.7,
+    reviews: 289,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Силуэт из натуральной кожи с перфорацией и замшевыми вставками. Универсальная пара на каждый день.',
+    specs: [
+      { label: 'Верх', value: 'Натуральная кожа + замша' },
+      { label: 'Стелька', value: 'Анатомическая OrthoLite' },
+    ],
+  },
+  {
+    id: 13,
+    name: 'Ботинки Heritage Leather',
+    category: 'Обувь',
+    brand: 'CraftFoot',
+    price: 11490,
+    oldPrice: 14990,
+    rating: 4.8,
+    reviews: 176,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Прочные кожаные ботинки с прошивкой Goodyear Welt и морозостойким протектором.',
+    specs: [
+      { label: 'Материал', value: 'Вощёная кожа Full-Grain' },
+      { label: 'Подошва', value: 'Резина Vibram' },
+    ],
+  },
+
+  // === Аксессуары ===
+  {
+    id: 14,
+    name: 'Рюкзак Tech Nomad',
+    category: 'Аксессуары',
+    brand: 'NomadGear',
+    price: 6490,
+    oldPrice: 8490,
+    rating: 4.9,
+    reviews: 478,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Водонепроницаемый рюкзак из кордуры 1680D с мягким отсеком для MacBook 16", скрытым карманом для паспорта и молниями YKK.',
+    specs: [
+      { label: 'Объём', value: '24 литра' },
+      { label: 'Отсек для ноутбука', value: 'До 16 дюймов' },
+    ],
+  },
+  {
+    id: 15,
+    name: 'Очки RayVision Polarized',
+    category: 'Аксессуары',
+    brand: 'RayVision',
+    price: 4290,
+    oldPrice: 5990,
+    rating: 4.6,
+    reviews: 215,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1509695507497-903c140c43b0?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Солнцезащитные очки с титановыми дужками и поляризационными линзами UV400 с антибликовым покрытием.',
+    specs: [
+      { label: 'Защита', value: 'UV400 + Поляризация' },
+      { label: 'Оправа', value: 'Ацетат целлюлозы и титан' },
+    ],
+  },
+  {
+    id: 16,
+    name: 'Часы Chronograph Steel',
+    category: 'Аксессуары',
+    brand: 'NordicTime',
+    price: 12490,
+    oldPrice: 15990,
+    rating: 4.8,
+    reviews: 312,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Классический швейцарский хронограф с сапфировым стеклом, стальным корпусом 316L и водозащитой 10 ATM.',
+    specs: [
+      { label: 'Стекло', value: 'Сапфировое с антибликом' },
+      { label: 'Корпус', value: 'Сталь 316L, 41 мм' },
+    ],
+  },
+
+  // === Дом и быт ===
+  {
+    id: 17,
+    name: 'Дизайнерская лампа Halo',
+    category: 'Дом и быт',
+    brand: 'Lumina',
+    price: 4990,
+    oldPrice: 6990,
+    rating: 4.8,
+    reviews: 284,
+    popular: true,
+    image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Сенсорная лампа с беспроводной зарядкой Qi2 15 Вт и плавной регулировкой тёплого и холодного света.',
+    specs: [
+      { label: 'Световой поток', value: '800 Лм (2700K–6500K)' },
+      { label: 'Фишка', value: 'Встроенная Qi2 зарядка' },
+    ],
+  },
+  {
+    id: 18,
+    name: 'Кресло-лофт Velvet Lounge',
+    category: 'Дом и быт',
+    brand: 'NordicHome',
+    price: 18990,
+    oldPrice: 24990,
+    rating: 4.9,
+    reviews: 127,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Эргономичное дизайнерское кресло с обивкой из износостойкого велюра и массивом дуба для гостиной или кабинета.',
+    specs: [
+      { label: 'Каркас', value: 'Массив дуба' },
+      { label: 'Обивка', value: 'Велюр 100 000 циклов' },
+    ],
+  },
+  {
+    id: 19,
+    name: 'Комплект текстиля Cloud',
+    category: 'Дом и быт',
+    brand: 'CozyLiving',
+    price: 6490,
+    oldPrice: 8490,
+    rating: 4.7,
+    reviews: 342,
+    popular: false,
+    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&h=700&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700&h=700&fit=crop',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&h=700&fit=crop',
+    ],
+    description:
+      'Набор постельного белья из египетского сатина 400TC — невероятно гладкий, дышащий и гипоаллергенный.',
+    specs: [
+      { label: 'Материал', value: 'Египетский хлопок сатин 400TC' },
+      { label: 'Размер', value: 'Евро-стандарт' },
+    ],
+  },
+];
+
+export default products;
+
+export const categories = ['Все', 'Электроника', 'Одежда', 'Обувь', 'Аксессуары', 'Дом и быт'];

@@ -1,0 +1,19 @@
+{
+  "name": "styleshop-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram Webhook Bot + Mini App server for StyleShop (Railway ready)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
