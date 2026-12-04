@@ -18,10 +18,11 @@ const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID || '';
 
-// Railway автоматически передаёт RAILWAY_PUBLIC_DOMAIN
+// Railway автоматически передаёт RAILWAY_PUBLIC_DOMAIN, а Render — RENDER_EXTERNAL_URL
 const PUBLIC_BASE_URL =
   process.env.WEBHOOK_URL?.replace(/\/webhook\/?$/, '').replace(/\/+$/, '') ||
-  (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : '');
+  (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : '') ||
+  (process.env.RENDER_EXTERNAL_URL ? process.env.RENDER_EXTERNAL_URL.replace(/\/+$/, '') : '');
 
 const MINI_APP_URL = (process.env.MINI_APP_URL || PUBLIC_BASE_URL || 'http://localhost:5173').replace(/\/+$/, '');
 
