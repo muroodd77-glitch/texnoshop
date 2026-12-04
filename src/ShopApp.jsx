@@ -34,7 +34,10 @@ function AppContent() {
 
     async function fetchProducts() {
       try {
-        const { data, error } = await supabase.from('products').select('*');
+        const { data, error } = await supabase
+          .from('products')
+          .select('*')
+          .order('id', { ascending: true });
         // Используем строки из Supabase только если там уже расширенная схема (images & variants),
         // иначе сохраняем богатый каталог с конфигуратором iPhone и мульти-галереями
         if (!error && data && data.length > 0 && Array.isArray(data[0].images)) {

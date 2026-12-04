@@ -49,10 +49,12 @@ export default function CheckoutModal({ open, onClose }) {
     }
 
     try {
-      const { data: order, error } = await supabase
+      const orderId = crypto.randomUUID();
+      const { error } = await supabase
         .from('orders')
         .insert([
           {
+            id: orderId,
             customer_name: form.name,
             customer_email: form.email,
             customer_phone: form.phone,
@@ -61,19 +63,19 @@ export default function CheckoutModal({ open, onClose }) {
             total_price: totalPrice,
             status: 'new',
           },
-        ])
-        .select()
-        .single();
+        ]);
 
-      if (!error && order) {
+      if (!error) {
         const items = cartItems.map((item) => ({
-          order_id: order.id,
+          order_id: orderId,
           product_id: typeof item.id === 'number' ? item.id : null,
           product_name: item.variantLabel ? `${item.name} (${item.variantLabel})` : item.name,
           price: item.price,
           quantity: item.quantity,
         }));
         await supabase.from('order_items').insert(items);
+      } else {
+        console.warn('Supabase order insert error:', error.message);
       }
     } catch (err) {
       console.warn('Supabase offline / fallback:', err);
