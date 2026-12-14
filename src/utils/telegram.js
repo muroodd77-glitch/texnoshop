@@ -36,10 +36,11 @@ export function triggerHaptic(style = 'light') {
 export async function notifyBotOrder(orderPayload) {
   const tg = getTelegramWebApp();
   const botApiUrl = import.meta.env.VITE_BOT_API_URL || '';
+  const baseUrl = botApiUrl ? botApiUrl.replace(/\/+$/, '') : '';
 
   try {
-    if (tg?.initDataUnsafe?.user && botApiUrl) {
-      await fetch(`${botApiUrl.replace(/\/+$/, '')}/api/miniapp-order`, {
+    if (tg?.initDataUnsafe?.user) {
+      const res = await fetch(`${baseUrl}/api/miniapp-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -49,7 +50,7 @@ export async function notifyBotOrder(orderPayload) {
           initData: tg.initData,
         }),
       });
-      return true;
+      return res.ok;
     }
   } catch (err) {
     console.warn('Bot webhook API notify failed:', err);

@@ -163,11 +163,26 @@ drop policy if exists "Публичная подписка на рассылку
 create policy "Публичная подписка на рассылку"
   on public.newsletter_subscribers for insert with check (true);
 
--- Примечание для админ-панели в продакшене:
--- После настройки Supabase Auth раскомментируйте политики ниже для роли authenticated:
--- create policy "Админ управление категориями" on public.categories for all to authenticated using (true) with check (true);
--- create policy "Админ управление товарами" on public.products for all to authenticated using (true) with check (true);
--- create policy "Админ просмотр и обновление заказов" on public.orders for all to authenticated using (true) with check (true);
+-- Политики для авторизованного администратора (Supabase Auth -> Authentication -> Users):
+drop policy if exists "Админ управление категориями" on public.categories;
+create policy "Админ управление категориями"
+  on public.categories for all to authenticated using (true) with check (true);
+
+drop policy if exists "Админ управление товарами" on public.products;
+create policy "Админ управление товарами"
+  on public.products for all to authenticated using (true) with check (true);
+
+drop policy if exists "Админ просмотр и обновление заказов" on public.orders;
+create policy "Админ просмотр и обновление заказов"
+  on public.orders for all to authenticated using (true) with check (true);
+
+drop policy if exists "Админ просмотр позиций заказов" on public.order_items;
+create policy "Админ просмотр позиций заказов"
+  on public.order_items for select to authenticated using (true);
+
+drop policy if exists "Админ просмотр клиентов" on public.customers;
+create policy "Админ просмотр клиентов"
+  on public.customers for all to authenticated using (true) with check (true);
 
 -- ==============================================================================
 -- УДАЛЕНИЕ ОДЕЖДЫ И СТАРЫХ ТОВАРОВ STYLESHOP + ЗАГРУЗКА КАТАЛОГА TEXNO SHOP

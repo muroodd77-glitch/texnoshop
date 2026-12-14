@@ -16,6 +16,8 @@ import {
   ExternalLink,
   Search,
   Lock,
+  LogOut,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   adminUpsertProduct,
@@ -28,11 +30,11 @@ import {
   readImageFileAsDataUrl,
   ORDER_STATUS_META,
 } from '../services/catalogService';
+import { supabase } from '../utils/supabase';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatPrice';
 
-const ADMIN_ENV_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || '';
-const ADMIN_SESSION_KEY = 'texnoshop-admin-unlocked';
+const ADMIN_SESSION_KEY = 'texnoshop-admin-demo-unlocked';
 
 function slugify(str) {
   return String(str || '')
@@ -52,14 +54,17 @@ export default function AdminPage({
 }) {
   const { addToast } = useToast();
 
-  const [unlocked, setUnlocked] = useState(() => {
+  const [supaUser, setSupaUser] = useState(null);
+  const [demoUnlocked, setDemoUnlocked] = useState(() => {
     try {
       return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
     } catch {
       return false;
     }
   });
+  const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState('');
 
   const [tab, setTab] = useState('products');
@@ -69,6 +74,7 @@ export default function AdminPage({
   // Заказы
   const [orders, setOrders] = useState([]);
   const [ordersSource, setOrdersSource] = useState('local');
+  const [ordersError, setOrdersError] = useState(null);
   const [loadingOrders, setLoadingOrders] = useState(false);
 
   // Редактор товара
@@ -76,37 +82,69 @@ export default function AdminPage({
   // Редактор категории
   const [editingCategory, setEditingCategory] = useState(null);
 
+  const unlocked = Boolean(supaUser) || demoUnlocked;
+
   const loadOrders = async () => {
     setLoadingOrders(true);
     const res = await adminFetchOrders();
     setOrders(res.orders || []);
     setOrdersSource(res.source || 'local');
+    setOrdersError(res.error || null);
     setLoadingOrders(false);
   };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    supabase.auth.getSession().then(({ data }) => {
+      setSupaUser(data?.session?.user || null);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSupaUser(session?.user || null);
+    });
+    return () => sub?.subscription?.unsubscribe?.();
   }, []);
 
   useEffect(() => {
     if (unlocked) {
       loadOrders();
     }
-  }, [unlocked, ordersRefreshKey]);
+  }, [unlocked, supaUser?.id, ordersRefreshKey]);
 
-  const handleUnlock = (e) => {
+  const handleSupabaseLogin = async (e) => {
     e.preventDefault();
-    if (ADMIN_ENV_PASSWORD && passwordInput !== ADMIN_ENV_PASSWORD) {
-      setAuthError('Неверный пароль администратора (VITE_ADMIN_PASSWORD)');
+    setAuthError('');
+    setSigningIn(true);
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: emailInput.trim(),
+      password: passwordInput,
+    });
+    setSigningIn(false);
+    if (error) {
+      setAuthError(error.message || 'Неверный email или пароль администратора');
       return;
     }
+    setSupaUser(data?.user || null);
+    addToast('Вы вошли как администратор Supabase!');
+  };
+
+  const handleEnterDemoMode = () => {
     try {
       sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
     } catch {
       // ignore
     }
-    setAuthError('');
-    setUnlocked(true);
+    setDemoUnlocked(true);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+    setSupaUser(null);
+    setDemoUnlocked(false);
   };
 
   const filteredProducts = useMemo(() => {
@@ -301,41 +339,64 @@ export default function AdminPage({
             <div>
               <h1 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Админ-панель TEXNO SHOP</h1>
               <p style={{ fontSize: '.82rem', color: 'var(--text-muted)' }}>
-                Управление единым каталогом, ценами, остатками и заказами
+                Войдите через Supabase Auth, чтобы видеть заказы из Telegram и управлять базой
               </p>
             </div>
           </div>
 
-          {!ADMIN_ENV_PASSWORD && (
-            <div className="unconfirmed-notice">
-              <Shield size={17} />
-              <div>
-                <strong>Режим настройки (демо):</strong> переменная <code>VITE_ADMIN_PASSWORD</code>{' '}
-                пока не задана в окружении. Вы можете войти для тестирования интерфейса, а для
-                продакшена задайте <code>VITE_ADMIN_PASSWORD</code> и настройте Supabase Auth + RLS.
-              </div>
+          <form onSubmit={handleSupabaseLogin} className="checkout-form">
+            <div className="form-group">
+              <label htmlFor="admin-email">Email администратора (Supabase Users)</label>
+              <input
+                id="admin-email"
+                type="email"
+                placeholder="admin@texnoshop.uz"
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                required
+              />
             </div>
-          )}
-
-          <form onSubmit={handleUnlock} className="checkout-form">
-            {ADMIN_ENV_PASSWORD && (
-              <div className={`form-group ${authError ? 'error' : ''}`}>
-                <label htmlFor="admin-pass">Пароль администратора</label>
-                <input
-                  id="admin-pass"
-                  type="password"
-                  placeholder="Введите пароль из VITE_ADMIN_PASSWORD"
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  required
-                />
-                {authError && <span className="form-error">{authError}</span>}
-              </div>
-            )}
-            <button type="submit" className="btn btn-primary btn-lg full-width">
-              Войти в панель управления
+            <div className={`form-group ${authError ? 'error' : ''}`}>
+              <label htmlFor="admin-pass">Пароль</label>
+              <input
+                id="admin-pass"
+                type="password"
+                placeholder="Пароль пользователя Supabase"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                required
+              />
+              {authError && <span className="form-error">{authError}</span>}
+            </div>
+            <button
+              type="submit"
+              disabled={signingIn}
+              className="btn btn-primary btn-lg full-width"
+            >
+              {signingIn ? 'Вход...' : 'Войти через Supabase Auth'}
             </button>
           </form>
+
+          <div
+            style={{
+              marginTop: 18,
+              paddingTop: 16,
+              borderTop: '1px solid var(--border)',
+              textAlign: 'center',
+            }}
+          >
+            <p style={{ fontSize: '.78rem', color: 'var(--text-muted)', marginBottom: 10 }}>
+              Чтобы видеть заказы со всех устройств, создайте пользователя в Supabase (Authentication → Users).
+              Либо откройте локальный демо-режим браузера:
+            </p>
+            <button
+              type="button"
+              className="btn btn-outline full-width"
+              onClick={handleEnterDemoMode}
+            >
+              Открыть в локальном демо-режиме
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -348,7 +409,9 @@ export default function AdminPage({
           <div>
             <h1 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Админ-панель TEXNO SHOP</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '.9rem' }}>
-              Все изменения применяются ко всей витрине из единого источника данных
+              {supaUser
+                ? `Облачный режим Supabase Auth (${supaUser.email})`
+                : 'Локальный демо-режим (для просмотра заказов из Telegram войдите через Supabase Auth)'}
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -359,6 +422,10 @@ export default function AdminPage({
             <button type="button" className="btn btn-ghost btn-sm" onClick={handleResetDemo}>
               <RotateCcw size={15} />
               Сбросить локальные правки
+            </button>
+            <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
+              <LogOut size={15} />
+              Выйти
             </button>
           </div>
         </div>
@@ -649,7 +716,7 @@ export default function AdminPage({
                   <div>
                     <h2 style={{ fontSize: '1.15rem', fontWeight: 700 }}>Заказы покупателей</h2>
                     <span style={{ fontSize: '.8rem', color: 'var(--text-muted)' }}>
-                      Источник: {ordersSource === 'supabase' ? 'Supabase DB + локальные' : 'Локальная история + Supabase insert'}
+                      Источник: {ordersSource === 'supabase' ? 'Supabase DB + локальные' : 'Только локальная сессия браузера'}
                     </span>
                   </div>
                   <button
@@ -661,6 +728,24 @@ export default function AdminPage({
                     Обновить список
                   </button>
                 </div>
+
+                {!supaUser && (
+                  <div className="unconfirmed-notice">
+                    <AlertTriangle size={17} />
+                    <div>
+                      <strong>Вы сейчас в локальном демо-режиме:</strong> заказы, оформленные
+                      покупателями из Telegram Mini App или с других устройств, хранятся в Supabase
+                      под защитой RLS. Нажмите <strong>«Выйти»</strong> сверху и войдите через{' '}
+                      <strong>Supabase Auth</strong> (email + пароль из Supabase → Authentication → Users),
+                      чтобы загрузить все заказы из облачной базы.
+                      {ordersError && (
+                        <div style={{ marginTop: 4, fontSize: '.78rem' }}>
+                          Ответ базы: {ordersError}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {orders.length === 0 ? (
                   <div className="empty-state" style={{ padding: 32 }}>

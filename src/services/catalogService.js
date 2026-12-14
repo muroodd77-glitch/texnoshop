@@ -437,6 +437,7 @@ export async function adminFetchOrders() {
   const localOrders = readStorage(STORAGE_KEYS.ORDERS, []);
   let remoteOrders = [];
   let source = 'local';
+  let errorMsg = null;
 
   try {
     const { data, error } = await supabase
@@ -450,9 +451,11 @@ export async function adminFetchOrders() {
         items: o.order_items || [],
       }));
       source = 'supabase';
+    } else if (error) {
+      errorMsg = error.message;
     }
-  } catch {
-    // fallback local
+  } catch (err) {
+    errorMsg = err?.message || 'Supabase unavailable';
   }
 
   // Объединяем заказы из Supabase и локальной истории (уникально по id)
@@ -464,7 +467,7 @@ export async function adminFetchOrders() {
     (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
   );
 
-  return { orders: merged, source };
+  return { orders: merged, source, error: errorMsg };
 }
 
 export async function adminUpdateOrderStatus(orderId, status) {
