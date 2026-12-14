@@ -13,24 +13,6 @@ import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { getTelegramWebApp } from '../utils/telegram';
 
-const QUICK_CATEGORY_LINKS = [
-  { slug: 'apple-iphone', label: 'Apple iPhone' },
-  { slug: 'macbook', label: 'MacBook' },
-  { slug: 'samsung', label: 'Samsung' },
-  { slug: 'ipad', label: 'iPad' },
-  { slug: 'apple-watch', label: 'Apple Watch' },
-  { slug: 'airpods', label: 'AirPods' },
-  { slug: 'samsung-galaxy-watch', label: 'Galaxy Watch' },
-  { slug: 'samsung-tablets', label: 'Планшеты Samsung' },
-  { slug: 'headphones', label: 'Наушники' },
-  { slug: 'speakers', label: 'Колонки' },
-  { slug: 'playstation', label: 'PlayStation' },
-  { slug: 'xbox', label: 'Xbox' },
-  { slug: 'monitors', label: 'Мониторы' },
-  { slug: 'computers-laptops', label: 'ПК и ноутбуки' },
-  { slug: 'chargers', label: 'Зарядки' },
-];
-
 export default function Header({
   onCartOpen,
   onFavoritesOpen,
@@ -73,6 +55,7 @@ export default function Header({
 
         <nav className={`nav ${mobileMenuOpen ? 'nav-open' : ''}`}>
           <button
+            type="button"
             className="nav-close"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Закрыть меню"
@@ -93,9 +76,6 @@ export default function Header({
           </NavLink>
           <NavLink to="/category/samsung" className={({ isActive }) => (isActive ? 'active' : '')}>
             Samsung
-          </NavLink>
-          <NavLink to="/iphone-review" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Обзор
           </NavLink>
           <NavLink to="/about" className={({ isActive }) => (isActive ? 'active' : '')}>
             Доставка
@@ -122,6 +102,7 @@ export default function Header({
 
           <div className={`search-wrapper ${searchOpen ? 'search-open' : ''}`}>
             <button
+              type="button"
               className="icon-btn"
               onClick={() => setSearchOpen(!searchOpen)}
               aria-label="Поиск техники"
@@ -137,43 +118,24 @@ export default function Header({
             />
           </div>
 
-          <button className="icon-btn" onClick={onFavoritesOpen} aria-label="Избранное">
+          <button type="button" className="icon-btn" onClick={onFavoritesOpen} aria-label="Избранное">
             <Heart size={19} />
             {favorites.length > 0 && <span className="badge">{favorites.length}</span>}
           </button>
 
-          <button className="icon-btn" onClick={onCartOpen} aria-label="Корзина">
+          <button type="button" className="icon-btn" onClick={onCartOpen} aria-label="Корзина">
             <ShoppingCart size={19} />
             {totalItems > 0 && <span className="badge">{totalItems}</span>}
           </button>
 
           <button
+            type="button"
             className="icon-btn mobile-menu-btn"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Открыть меню"
           >
             <Menu size={21} />
           </button>
-        </div>
-      </div>
-
-      <div className="header-subbar">
-        <div className="container header-subbar-inner">
-          <NavLink
-            to="/catalog"
-            className={({ isActive }) => `subbar-link ${isActive ? 'active' : ''}`}
-          >
-            Все категории
-          </NavLink>
-          {QUICK_CATEGORY_LINKS.map((item) => (
-            <NavLink
-              key={item.slug}
-              to={`/category/${item.slug}`}
-              className={({ isActive }) => `subbar-link ${isActive ? 'active' : ''}`}
-            >
-              {item.label}
-            </NavLink>
-          ))}
         </div>
       </div>
 
