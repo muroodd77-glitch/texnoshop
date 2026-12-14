@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { FavoritesProvider } from './context/FavoritesContext';
@@ -11,12 +11,15 @@ import ProductModal from './components/ProductModal';
 import CheckoutModal from './components/CheckoutModal';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
+import CategoryPage from './pages/CategoryPage';
 import ProductPage from './pages/ProductPage';
 import IphoneReviewPage from './pages/IphoneReviewPage';
 import AboutPage from './pages/AboutPage';
 import ContactsPage from './pages/ContactsPage';
+import AdminPage from './pages/AdminPage';
 import defaultProducts from './data/products';
-import { supabase } from './utils/supabase';
+import { categories as defaultCategories } from './data/categories';
+import { fetchCatalog } from './services/catalogService';
 import { initTelegramMiniApp } from './utils/telegram';
 import './App.css';
 
@@ -28,39 +31,29 @@ function AppContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState(defaultProducts);
+  const [categories, setCategories] = useState(defaultCategories);
+  const [catalogSource, setCatalogSource] = useState('local');
+  const [ordersRefreshKey, setOrdersRefreshKey] = useState(0);
+
+  const loadCatalog = useCallback(async () => {
+    try {
+      const res = await fetchCatalog();
+      setCategories(res.categories);
+      setProducts(res.products);
+      setCatalogSource(res.source);
+    } catch (err) {
+      console.warn('Fallback to local TEXNO SHOP catalog:', err);
+      setCategories(defaultCategories);
+      setProducts(defaultProducts);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     initTelegramMiniApp();
-
-    async function fetchProducts() {
-      try {
-        const { data, error } = await supabase
-          .from('products')
-          .select('*')
-          .order('id', { ascending: true });
-        // Используем строки из Supabase только если там уже расширенная схема (images & variants),
-        // иначе сохраняем богатый каталог с конфигуратором iPhone и мульти-галереями
-        if (!error && data && data.length > 0 && Array.isArray(data[0].images)) {
-          const mapped = data.map((item) => ({
-            ...item,
-            oldPrice: item.old_price !== undefined ? item.old_price : item.oldPrice,
-            topOfWeek: item.top_of_week !== undefined ? item.top_of_week : item.topOfWeek,
-            isConfigurable: item.is_configurable !== undefined ? item.is_configurable : item.isConfigurable,
-          }));
-          setProducts(mapped);
-        } else {
-          setProducts(defaultProducts);
-        }
-      } catch (err) {
-        console.warn('Fallback to local products:', err);
-        setProducts(defaultProducts);
-      } finally {
-        setTimeout(() => setLoading(false), 350);
-      }
-    }
-
-    fetchProducts();
-  }, []);
+    loadCatalog();
+  }, [loadCatalog]);
 
   useEffect(() => {
     if (cartOpen || favoritesOpen || selectedProduct || checkoutOpen) {
@@ -74,6 +67,13 @@ function AppContent() {
   }, [cartOpen, favoritesOpen, selectedProduct, checkoutOpen]);
 
   const handleCheckout = () => {
+    setCartOpen(false);
+    setCheckoutOpen(true);
+  };
+
+  const handleBuyNow = () => {
+    setSelectedProduct(null);
+    setFavoritesOpen(false);
     setCartOpen(false);
     setCheckoutOpen(true);
   };
@@ -101,10 +101,9 @@ function AppContent() {
               element={
                 <HomePage
                   products={products}
-                  searchQuery={searchQuery}
-                  onSearchChange={setSearchQuery}
+                  categories={categories}
                   onProductClick={setSelectedProduct}
-                  loading={loading}
+                  onBuyNow={handleBuyNow}
                 />
               }
             />
@@ -113,6 +112,20 @@ function AppContent() {
               element={
                 <CatalogPage
                   products={products}
+                  categories={categories}
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  onProductClick={setSelectedProduct}
+                  loading={loading}
+                />
+              }
+            />
+            <Route
+              path="/category/:slug"
+              element={
+                <CategoryPage
+                  products={products}
+                  categories={categories}
                   searchQuery={searchQuery}
                   onSearchChange={setSearchQuery}
                   onProductClick={setSelectedProduct}
@@ -126,15 +139,28 @@ function AppContent() {
                 <ProductPage
                   products={products}
                   onProductClick={setSelectedProduct}
+                  onBuyNow={handleBuyNow}
                 />
               }
             />
             <Route
               path="/iphone-review"
-              element={<IphoneReviewPage products={products} />}
+              element={<IphoneReviewPage products={products} onBuyNow={handleBuyNow} />}
             />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contacts" element={<ContactsPage />} />
+            <Route
+              path="/admin"
+              element={
+                <AdminPage
+                  products={products}
+                  categories={categories}
+                  catalogSource={catalogSource}
+                  onCatalogUpdated={loadCatalog}
+                  ordersRefreshKey={ordersRefreshKey}
+                />
+              }
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
@@ -155,10 +181,12 @@ function AppContent() {
         <ProductModal
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
+          onBuyNow={handleBuyNow}
         />
         <CheckoutModal
           open={checkoutOpen}
           onClose={() => setCheckoutOpen(false)}
+          onOrderCreated={() => setOrdersRefreshKey((k) => k + 1)}
         />
       </div>
     </BrowserRouter>

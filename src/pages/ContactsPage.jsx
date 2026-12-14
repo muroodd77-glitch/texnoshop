@@ -14,7 +14,7 @@ export default function ContactsPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!msg.name.trim() || !msg.email.trim() || !msg.text.trim()) return;
-    addToast('Сообщение отправлено! Мы ответим в течение 15 минут.');
+    addToast('Обращение зафиксировано (демо-форма). Мы ответим в ближайшее время.');
     setMsg({ name: '', email: '', text: '' });
   };
 
@@ -27,36 +27,36 @@ export default function ContactsPage() {
           <span>Контакты</span>
         </div>
 
-        <div className="section-header" style={{ marginBottom: 40 }}>
-          <h1 className="section-title">Свяжитесь с нами</h1>
+        <div className="section-header" style={{ marginBottom: 36 }}>
+          <h1 className="section-title">Контакты TEXNO SHOP</h1>
           <p className="section-subtitle">
-            Ответим на вопросы по выбору iPhone, доставке и работе Telegram Mini App
+            Консультации по подбору Apple iPhone, MacBook, Samsung, консолей и работе Telegram Mini App
           </p>
         </div>
 
         <div className="contacts-grid">
           <div className="contacts-info-card">
-            <h3>Наши контакты</h3>
+            <h3>Связаться с магазином</h3>
             <div className="contacts-list">
               <div className="contacts-item">
                 <MapPin size={20} />
                 <div>
-                  <strong>Адрес шоурума</strong>
-                  <span>г. Москва, ул. Тверская, д. 12</span>
+                  <strong>Шоурум и самовывоз</strong>
+                  <span>г. Москва, Багратионовский пр-д, д. 7</span>
                 </div>
               </div>
               <div className="contacts-item">
                 <Phone size={20} />
                 <div>
-                  <strong>Телефон поддержки</strong>
-                  <span>+7 (800) 123-45-67</span>
+                  <strong>Горячая линия</strong>
+                  <span>+7 (800) 555-35-35</span>
                 </div>
               </div>
               <div className="contacts-item">
                 <Mail size={20} />
                 <div>
                   <strong>Email</strong>
-                  <span>info@styleshop.ru</span>
+                  <span>info@texnoshop.ru</span>
                 </div>
               </div>
               <div className="contacts-item">
@@ -69,21 +69,21 @@ export default function ContactsPage() {
               <div className="contacts-item">
                 <Bot size={20} />
                 <div>
-                  <strong>Telegram Бот</strong>
-                  <span>Webhook + Mini App (Railway)</span>
+                  <strong>Telegram Бот и Mini App</strong>
+                  <span>Мгновенное оформление заказа прямо в Telegram</span>
                 </div>
               </div>
             </div>
           </div>
 
           <form className="contacts-form-card" onSubmit={handleSubmit}>
-            <h3>Написать сообщение</h3>
+            <h3>Задать вопрос специалисту</h3>
             <div className="form-group">
               <label htmlFor="c-name">Ваше имя</label>
               <input
                 id="c-name"
                 type="text"
-                placeholder="Александр"
+                placeholder="Алексей"
                 value={msg.name}
                 onChange={(e) => setMsg({ ...msg, name: e.target.value })}
                 required
@@ -105,7 +105,7 @@ export default function ContactsPage() {
               <textarea
                 id="c-text"
                 rows={4}
-                placeholder="Какой вопрос вас интересует?"
+                placeholder="Подскажите, какая конфигурация MacBook подойдёт для монтажа 4K?"
                 value={msg.text}
                 onChange={(e) => setMsg({ ...msg, text: e.target.value })}
                 required

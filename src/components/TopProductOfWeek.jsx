@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, Star, Clock, ArrowRight, Sparkles } from 'lucide-react';
-import IphoneConfigurator from './IphoneConfigurator';
+import ProductConfigurator from './ProductConfigurator';
 
-export default function TopProductOfWeek({ product }) {
+export default function TopProductOfWeek({ product, onBuyNow }) {
   const [activePhoto, setActivePhoto] = useState(0);
   const [timeLeft, setTimeLeft] = useState({ d: 3, h: 14, m: 42, s: 19 });
 
@@ -21,8 +21,7 @@ export default function TopProductOfWeek({ product }) {
   }, []);
 
   if (!product) return null;
-  const gallery = product.images || [product.image];
-
+  const gallery = product.images?.length ? product.images : [product.image];
   const pad = (n) => String(n).padStart(2, '0');
 
   return (
@@ -33,12 +32,12 @@ export default function TopProductOfWeek({ product }) {
 
           <div className="top-week-header">
             <div className="top-week-badge">
-              <Flame size={16} />
-              <span>ТОП ТОВАР НЕДЕЛИ</span>
+              <Flame size={15} />
+              <span>ФЛАГМАН НЕДЕЛИ TEXNO SHOP</span>
             </div>
             <div className="top-week-timer">
-              <Clock size={16} />
-              <span>До конца спеццены:</span>
+              <Clock size={15} />
+              <span>Спецпредложение (демо):</span>
               <div className="timer-blocks">
                 <span>{pad(timeLeft.d)}д</span>:
                 <span>{pad(timeLeft.h)}ч</span>:
@@ -49,49 +48,51 @@ export default function TopProductOfWeek({ product }) {
           </div>
 
           <div className="top-week-grid">
-            {/* Левая колонка: интерактивная галерея */}
             <div className="top-week-gallery">
               <div className="top-week-main-img">
                 <img src={gallery[activePhoto]} alt={product.name} />
                 <div className="top-week-float-tag">
-                  <Sparkles size={14} />
-                  <span>Хит продаж №1</span>
+                  <Sparkles size={13} />
+                  <span>Хит продаж</span>
                 </div>
               </div>
-              <div className="top-week-thumbs">
-                {gallery.map((src, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`top-week-thumb ${idx === activePhoto ? 'active' : ''}`}
-                    onClick={() => setActivePhoto(idx)}
-                  >
-                    <img src={src} alt={`${product.name} ${idx + 1}`} />
-                  </button>
-                ))}
-              </div>
+              {gallery.length > 1 && (
+                <div className="top-week-thumbs">
+                  {gallery.map((src, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`top-week-thumb ${idx === activePhoto ? 'active' : ''}`}
+                      onClick={() => setActivePhoto(idx)}
+                    >
+                      <img src={src} alt={`${product.name} ${idx + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Правая колонка: выбор модели, памяти, цвета и цена снизу */}
             <div className="top-week-content">
               <div className="top-week-meta">
-                <span className="product-category">{product.brand} · {product.category}</span>
+                <span className="product-category">
+                  {product.brand} · {product.category}
+                </span>
                 <div className="top-week-rating">
-                  <Star size={16} fill="#f59e0b" stroke="#f59e0b" />
+                  <Star size={15} fill="#f59e0b" stroke="#f59e0b" />
                   <strong>{product.rating}</strong>
-                  <span>({product.reviews} отзывов)</span>
+                  <span>({product.reviews} демо)</span>
                 </div>
               </div>
 
               <h2 className="top-week-title">{product.name}</h2>
               <p className="top-week-desc">{product.description}</p>
 
-              <IphoneConfigurator product={product} />
+              <ProductConfigurator product={product} onBuyNow={onBuyNow} />
 
               <div className="top-week-links">
                 <Link to="/iphone-review" className="top-week-review-link">
-                  <span>Читать полный обзор нового iPhone</span>
-                  <ArrowRight size={16} />
+                  <span>Читать обзор линейки iPhone 17 / 18</span>
+                  <ArrowRight size={15} />
                 </Link>
                 <Link to={`/product/${product.id}`} className="top-week-detail-link">
                   Все характеристики →

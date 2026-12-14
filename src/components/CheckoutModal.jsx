@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, CheckCircle, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { supabase } from '../utils/supabase';
-import { notifyBotOrder, triggerHaptic } from '../utils/telegram';
+import { createOrder } from '../services/catalogService';
+import { getTelegramWebApp, notifyBotOrder, triggerHaptic } from '../utils/telegram';
 
-export default function CheckoutModal({ open, onClose }) {
+export default function CheckoutModal({ open, onClose, onOrderCreated }) {
   const { cartItems, totalPrice, clearCart } = useCart();
   const [form, setForm] = useState({
     name: '',
@@ -14,20 +14,31 @@ export default function CheckoutModal({ open, onClose }) {
     comment: '',
   });
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+  useEffect(() => {
+    if (!open) return;
+    const tgUser = getTelegramWebApp()?.initDataUnsafe?.user;
+    if (tgUser && !form.name) {
+      const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+      if (fullName) {
+        setForm((prev) => ({ ...prev, name: fullName }));
+      }
+    }
+  }, [open]);
+
+  const formatPrice = (price) => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   const validate = () => {
     const errs = {};
-    if (!form.name.trim()) errs.name = 'Введите имя';
-    if (!form.email.trim()) errs.email = 'Введите email';
+    if (!form.name.trim()) errs.name = 'Введите имя получателя';
+    if (!form.email.trim()) errs.email = 'Введите email для чека';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       errs.email = 'Некорректный email';
-    if (!form.phone.trim()) errs.phone = 'Введите телефон';
+    if (!form.phone.trim()) errs.phone = 'Введите номер телефона';
     else if (!/^[\d\s+\-()]{7,}$/.test(form.phone))
-      errs.phone = 'Некорректный номер';
+      errs.phone = 'Некорректный номер телефона';
     if (!form.address.trim()) errs.address = 'Введите адрес доставки';
     return errs;
   };
@@ -48,49 +59,33 @@ export default function CheckoutModal({ open, onClose }) {
       return;
     }
 
-    try {
-      const orderId = crypto.randomUUID();
-      const { error } = await supabase
-        .from('orders')
-        .insert([
-          {
-            id: orderId,
-            customer_name: form.name,
-            customer_email: form.email,
-            customer_phone: form.phone,
-            shipping_address: form.address,
-            comment: form.comment || '',
-            total_price: totalPrice,
-            status: 'new',
-          },
-        ]);
+    setSubmitting(true);
+    const tgUser = getTelegramWebApp()?.initDataUnsafe?.user;
 
-      if (!error) {
-        const items = cartItems.map((item) => ({
-          order_id: orderId,
-          product_id: typeof item.id === 'number' ? item.id : null,
-          product_name: item.variantLabel ? `${item.name} (${item.variantLabel})` : item.name,
-          price: item.price,
-          quantity: item.quantity,
-        }));
-        await supabase.from('order_items').insert(items);
-      } else {
-        console.warn('Supabase order insert error:', error.message);
-      }
-    } catch (err) {
-      console.warn('Supabase offline / fallback:', err);
-    }
+    const { order } = await createOrder({
+      customerName: form.name.trim(),
+      customerEmail: form.email.trim(),
+      customerPhone: form.phone.trim(),
+      shippingAddress: form.address.trim(),
+      comment: form.comment.trim(),
+      totalPrice,
+      items: cartItems,
+      telegramUserId: tgUser?.id || null,
+      telegramUsername: tgUser?.username || null,
+    });
 
-    // Отправка уведомления в Telegram Bot (если Mini App)
     await notifyBotOrder({
-      customerName: form.name,
-      customerPhone: form.phone,
-      shippingAddress: form.address,
+      orderId: order.id,
+      customerName: form.name.trim(),
+      customerPhone: form.phone.trim(),
+      shippingAddress: form.address.trim(),
       items: cartItems,
       totalPrice,
     });
 
+    onOrderCreated?.(order);
     triggerHaptic('heavy');
+    setSubmitting(false);
     setSuccess(true);
     clearCart();
   };
@@ -108,33 +103,34 @@ export default function CheckoutModal({ open, onClose }) {
     <div className="modal-overlay" onClick={handleClose}>
       <div className="modal checkout-modal" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={handleClose} aria-label="Закрыть">
-          <X size={24} />
+          <X size={22} />
         </button>
 
         {success ? (
           <div className="checkout-success">
-            <CheckCircle size={80} strokeWidth={1.5} />
-            <h2>Заказ оформлен!</h2>
+            <CheckCircle size={72} strokeWidth={1.5} />
+            <h2>Заказ оформлен в TEXNO SHOP!</h2>
             <p>
-              Спасибо за заказ, {form.name}! Мы отправили подтверждение на{' '}
+              Спасибо, <strong>{form.name}</strong>! Заказ зафиксирован (демо-оформление) для{' '}
               <strong>{form.email}</strong>.
             </p>
             <p className="checkout-note">
-              Заказ сохранён в базе данных и при работе через Telegram Mini App отправляется в бот.
+              Заказ сохранён для обработки и отображения в Админ-панели, а при запуске из Telegram
+              Mini App отправляется уведомление в бот.
             </p>
-            <button className="btn btn-primary btn-lg" onClick={handleClose}>
+            <button type="button" className="btn btn-primary btn-lg" onClick={handleClose}>
               Вернуться в магазин
             </button>
           </div>
         ) : (
           <>
             <div className="checkout-header">
-              <ShoppingBag size={24} />
-              <h2>Оформление заказа</h2>
+              <ShoppingBag size={23} />
+              <h2>Оформление заказа · TEXNO SHOP</h2>
             </div>
 
             <div className="checkout-summary">
-              <h3>Ваш заказ ({cartItems.length} поз.)</h3>
+              <h3>Состав заказа ({cartItems.length} поз.)</h3>
               <div className="checkout-items">
                 {cartItems.map((item) => (
                   <div className="checkout-item" key={item.cartKey || item.id}>
@@ -153,19 +149,19 @@ export default function CheckoutModal({ open, onClose }) {
                 ))}
               </div>
               <div className="checkout-total">
-                <span>Итого к оплате:</span>
+                <span>Итого к оплате (демо):</span>
                 <strong>{formatPrice(totalPrice)}</strong>
               </div>
             </div>
 
             <form className="checkout-form" onSubmit={handleSubmit}>
               <div className={`form-group ${errors.name ? 'error' : ''}`}>
-                <label htmlFor="name">Имя *</label>
+                <label htmlFor="checkout-name">Имя *</label>
                 <input
-                  id="name"
+                  id="checkout-name"
                   name="name"
                   type="text"
-                  placeholder="Иван Иванов"
+                  placeholder="Алексей Смирнов"
                   value={form.name}
                   onChange={handleChange}
                 />
@@ -173,12 +169,12 @@ export default function CheckoutModal({ open, onClose }) {
               </div>
 
               <div className={`form-group ${errors.email ? 'error' : ''}`}>
-                <label htmlFor="email">Email *</label>
+                <label htmlFor="checkout-email">Email *</label>
                 <input
-                  id="email"
+                  id="checkout-email"
                   name="email"
                   type="email"
-                  placeholder="email@example.com"
+                  placeholder="client@texnoshop.ru"
                   value={form.email}
                   onChange={handleChange}
                 />
@@ -186,9 +182,9 @@ export default function CheckoutModal({ open, onClose }) {
               </div>
 
               <div className={`form-group ${errors.phone ? 'error' : ''}`}>
-                <label htmlFor="phone">Телефон *</label>
+                <label htmlFor="checkout-phone">Телефон *</label>
                 <input
-                  id="phone"
+                  id="checkout-phone"
                   name="phone"
                   type="tel"
                   placeholder="+7 (999) 123-45-67"
@@ -199,34 +195,38 @@ export default function CheckoutModal({ open, onClose }) {
               </div>
 
               <div className={`form-group ${errors.address ? 'error' : ''}`}>
-                <label htmlFor="address">Адрес доставки *</label>
+                <label htmlFor="checkout-address">Адрес доставки *</label>
                 <input
-                  id="address"
+                  id="checkout-address"
                   name="address"
                   type="text"
-                  placeholder="г. Москва, ул. Примерная, д. 1"
+                  placeholder="г. Москва, ул. Тверская, д. 12, кв. 5"
                   value={form.address}
                   onChange={handleChange}
                 />
-                {errors.address && (
-                  <span className="form-error">{errors.address}</span>
-                )}
+                {errors.address && <span className="form-error">{errors.address}</span>}
               </div>
 
               <div className="form-group">
-                <label htmlFor="comment">Комментарий</label>
+                <label htmlFor="checkout-comment">Комментарий к заказу</label>
                 <textarea
-                  id="comment"
+                  id="checkout-comment"
                   name="comment"
-                  placeholder="Пожелания к заказу..."
+                  placeholder="Время доставки или пожелания по комплектации..."
                   value={form.comment}
                   onChange={handleChange}
-                  rows={3}
+                  rows={2}
                 />
               </div>
 
-              <button type="submit" className="btn btn-primary btn-lg full-width">
-                Подтвердить заказ — {formatPrice(totalPrice)}
+              <button
+                type="submit"
+                disabled={submitting || cartItems.length === 0}
+                className="btn btn-primary btn-lg full-width"
+              >
+                {submitting
+                  ? 'Отправка заказа...'
+                  : `Подтвердить заказ — ${formatPrice(totalPrice)}`}
               </button>
             </form>
           </>

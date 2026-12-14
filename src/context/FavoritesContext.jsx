@@ -4,15 +4,18 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 const FavoritesContext = createContext();
 
 export function FavoritesProvider({ children }) {
-  const [favorites, setFavorites] = useLocalStorage('shop-favorites', []);
+  const [favorites, setFavorites] = useLocalStorage('texnoshop-favorites', []);
 
-  const toggleFavorite = useCallback((productId) => {
-    setFavorites((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId]
-    );
-  }, [setFavorites]);
+  const toggleFavorite = useCallback(
+    (productId) => {
+      setFavorites((prev) =>
+        prev.includes(productId)
+          ? prev.filter((id) => id !== productId)
+          : [...prev, productId]
+      );
+    },
+    [setFavorites]
+  );
 
   const isFavorite = useCallback(
     (productId) => favorites.includes(productId),

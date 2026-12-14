@@ -1,26 +1,26 @@
-import { Award, Truck, Shield, Headphones } from 'lucide-react';
+import { ShieldCheck, Truck, Cpu, Headphones } from 'lucide-react';
 
 export default function About() {
   const features = [
     {
-      icon: <Award size={32} />,
-      title: 'Гарантия качества',
-      description: 'Только оригинальные товары от проверенных поставщиков',
+      icon: <ShieldCheck size={30} />,
+      title: 'Гарантия 12 месяцев',
+      description: 'Проверка серийных номеров IMEI / S/N до оплаты и официальная гарантия магазина.',
     },
     {
-      icon: <Truck size={32} />,
-      title: 'Быстрая доставка',
-      description: 'Бесплатная доставка от 5 000 ₽ по всей России',
+      icon: <Truck size={30} />,
+      title: 'Доставка от 2 часов',
+      description: 'Курьерская доставка по Москве в день заказа и отправка СДЭК по всей России.',
     },
     {
-      icon: <Shield size={32} />,
-      title: 'Безопасная оплата',
-      description: 'Защищённые платежи и возврат в течение 30 дней',
+      icon: <Cpu size={30} />,
+      title: 'Только оригинальная техника',
+      description: 'Apple, Samsung, Sony, Microsoft, JBL, Marshall и сертифицированные аксессуары.',
     },
     {
-      icon: <Headphones size={32} />,
-      title: 'Поддержка 24/7',
-      description: 'Наши специалисты всегда готовы помочь',
+      icon: <Headphones size={30} />,
+      title: 'Поддержка в Telegram',
+      description: 'Поможем выбрать конфигурацию памяти, перенести данные и оформить заказ в Mini App.',
     },
   ];
 
@@ -28,10 +28,10 @@ export default function About() {
     <section id="about" className="section about-section">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">О магазине</h2>
+          <h2 className="section-title">Доставка, гарантия и сервис TEXNO SHOP</h2>
           <p className="section-subtitle">
-            StyleShop — это премиальный интернет-магазин с широким ассортиментом
-            качественных товаров для современного образа жизни
+            Прозрачный подбор электроники с проверкой комплектаций и поддержкой Telegram Mini App.
+            Демонстрационные цены и остатки явно помечены на витрине.
           </p>
         </div>
         <div className="features-grid">

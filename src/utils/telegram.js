@@ -13,10 +13,10 @@ export function initTelegramMiniApp() {
     tg.ready();
     tg.expand();
     if (tg.setHeaderColor) {
-      tg.setHeaderColor('#ffffff');
+      tg.setHeaderColor('#0f2347');
     }
     if (tg.setBackgroundColor) {
-      tg.setBackgroundColor('#fafafa');
+      tg.setBackgroundColor('#f4f7fb');
     }
   } catch (err) {
     console.warn('Telegram WebApp init warning:', err);
@@ -37,7 +37,6 @@ export async function notifyBotOrder(orderPayload) {
   const tg = getTelegramWebApp();
   const botApiUrl = import.meta.env.VITE_BOT_API_URL || '';
 
-  // 1. If opened via KeyboardButton web_app, sendData can transmit payload
   try {
     if (tg?.initDataUnsafe?.user && botApiUrl) {
       await fetch(`${botApiUrl.replace(/\/+$/, '')}/api/miniapp-order`, {

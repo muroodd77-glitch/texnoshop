@@ -13,7 +13,7 @@ export default function AboutPage() {
       <div className="container breadcrumbs">
         <Link to="/">Главная</Link>
         <ChevronRight size={14} />
-        <span>О магазине</span>
+        <span>Доставка и гарантия</span>
       </div>
 
       <About />
@@ -22,21 +22,22 @@ export default function AboutPage() {
         <div className="container">
           <div className="about-tg-banner">
             <div>
-              <span className="hero-badge">
+              <span className="hero-badge" style={{ background: '#fff', color: 'var(--primary)', borderColor: '#bfdbfe' }}>
                 <Bot size={16} />
-                <span>Webhook + Telegram Mini App</span>
+                <span>Telegram Mini App · TEXNO SHOP</span>
               </span>
-              <h2 style={{ fontSize: '1.9rem', marginBottom: 12 }}>
-                Удобный шопинг в браузере и прямо в Telegram
+              <h2 style={{ fontSize: '1.85rem', marginBottom: 12, color: 'var(--black)' }}>
+                Удобный подбор электроники в браузере и Telegram
               </h2>
-              <p style={{ color: 'var(--text-secondary)', maxWidth: 600, marginBottom: 24 }}>
-                StyleShop интегрирован с Telegram Mini App и Webhook-ботом для Railway, а заказы
-                синхронизируются с облачной базой Supabase. Вы получаете моментальные уведомления и
-                единый каталог на всех устройствах.
+              <p style={{ color: 'var(--text-secondary)', maxWidth: 640, marginBottom: 22 }}>
+                TEXNO SHOP работает как веб-витрина и как Telegram Mini App с Webhook-ботом.
+                Конфигурации памяти и цвета сохраняются в корзине, заказы попадают в админ-панель и
+                Supabase, а неподтверждённые новинки (например, серия iPhone 18) честно помечены
+                как предварительные.
               </p>
               <Link to="/catalog" className="btn btn-primary btn-lg">
                 <Sparkles size={18} />
-                Открыть каталог
+                Перейти в каталог
                 <ArrowRight size={18} />
               </Link>
             </div>

@@ -28,6 +28,9 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : 0;
 
+  const isUnconfirmed =
+    product.availabilityStatus === 'unconfirmed' || product.isConfirmed === false;
+
   const handleAddToCart = (e) => {
     e.stopPropagation();
     if (product.isConfigurable) {
@@ -60,13 +63,12 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
     setImgIndex((prev) => (prev + 1) % gallery.length);
   };
 
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+  const formatPrice = (price) => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   return (
     <div
       className="product-card animate-in"
-      style={{ animationDelay: `${Math.min(index, 8) * 0.05}s` }}
+      style={{ animationDelay: `${Math.min(index, 8) * 0.04}s` }}
       onClick={() => navigate(`/product/${product.id}`)}
     >
       <div className="product-image-wrapper">
@@ -75,29 +77,34 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
         <div className="product-badges-left">
           {product.topOfWeek && (
             <span className="product-top-badge">
-              <Flame size={12} /> Топ недели
+              <Flame size={11} /> Топ недели
             </span>
           )}
-          {discount > 0 && (
-            <span className="product-discount">-{discount}%</span>
+          {isUnconfirmed ? (
+            <span className="product-warn-badge">Не подтверждено</span>
+          ) : (
+            product.isNew && <span className="product-new-badge">Новинка</span>
           )}
+          {discount > 0 && <span className="product-discount">-{discount}%</span>}
         </div>
 
         {gallery.length > 1 && (
           <>
             <button
+              type="button"
               className="card-img-arrow card-img-prev"
               onClick={prevImg}
               aria-label="Предыдущее фото"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={15} />
             </button>
             <button
+              type="button"
               className="card-img-arrow card-img-next"
               onClick={nextImg}
               aria-label="Следующее фото"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </button>
             <div className="card-img-dots">
               {gallery.map((_, idx) => (
@@ -118,33 +125,49 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
 
         <div className="product-actions-overlay">
           <button
+            type="button"
             className="product-action-btn"
             onClick={(e) => {
               e.stopPropagation();
-              onProductClick(product);
+              onProductClick?.(product);
             }}
             aria-label="Быстрый просмотр"
             title="Быстрый просмотр"
           >
-            <Eye size={18} />
+            <Eye size={17} />
           </button>
         </div>
 
         <button
+          type="button"
           className={`product-fav-btn ${isFavorite(product.id) ? 'active' : ''}`}
           onClick={handleToggleFavorite}
           aria-label="В избранное"
         >
-          <Heart size={18} fill={isFavorite(product.id) ? 'currentColor' : 'none'} />
+          <Heart size={16} fill={isFavorite(product.id) ? 'currentColor' : 'none'} />
         </button>
       </div>
 
       <div className="product-info">
         <div className="product-meta-top">
-          <span className="product-category">{product.category}</span>
-          {gallery.length > 1 && (
-            <span className="product-photos-count">{gallery.length} фото</span>
-          )}
+          <span className="product-category">
+            {product.brand || product.category}
+          </span>
+          <span
+            className={`status-pill ${
+              isUnconfirmed
+                ? 'unconfirmed'
+                : product.stock > 0
+                ? 'in_stock'
+                : 'preorder'
+            }`}
+          >
+            {isUnconfirmed
+              ? 'Предв.'
+              : product.stock > 0
+              ? `В наличии (${product.stock} демо)`
+              : 'Под заказ'}
+          </span>
         </div>
 
         <h3 className="product-name">{product.name}</h3>
@@ -156,39 +179,40 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
           </div>
         )}
 
-        <div className="product-rating">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star
-              key={i}
-              size={14}
-              fill={i < Math.floor(product.rating) ? '#f59e0b' : 'none'}
-              stroke={i < Math.floor(product.rating) ? '#f59e0b' : '#d1d5db'}
-            />
-          ))}
-          <span className="rating-text">
-            {product.rating} ({product.reviews})
-          </span>
-        </div>
-
-        <div className="product-price-row">
-          <div className="product-prices">
-            <span className="product-price">
-              {product.isConfigurable ? `от ${formatPrice(product.price)}` : formatPrice(product.price)}
+        <div className="product-card-footer">
+          <div className="product-rating">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star
+                key={i}
+                size={13}
+                fill={i < Math.floor(product.rating) ? '#f59e0b' : 'none'}
+                stroke={i < Math.floor(product.rating) ? '#f59e0b' : '#cbd5e1'}
+              />
+            ))}
+            <span className="rating-text">
+              {product.rating} ({product.reviews} демо)
             </span>
-            {product.oldPrice && (
-              <span className="product-old-price">
-                {formatPrice(product.oldPrice)}
-              </span>
-            )}
           </div>
-          <button
-            className="btn-add-cart"
-            onClick={handleAddToCart}
-            aria-label={product.isConfigurable ? 'Выбрать конфигурацию' : 'Добавить в корзину'}
-            title={product.isConfigurable ? 'Выбрать модель и память' : 'Добавить в корзину'}
-          >
-            {product.isConfigurable ? <Sliders size={17} /> : <ShoppingCart size={18} />}
-          </button>
+
+          <div className="product-price-row">
+            <div className="product-prices">
+              <span className="product-price">
+                {product.isConfigurable ? `от ${formatPrice(product.price)}` : formatPrice(product.price)}
+              </span>
+              {product.oldPrice && product.oldPrice > product.price && (
+                <span className="product-old-price">{formatPrice(product.oldPrice)}</span>
+              )}
+            </div>
+            <button
+              type="button"
+              className="btn-add-cart"
+              onClick={handleAddToCart}
+              aria-label={product.isConfigurable ? 'Выбрать комплектацию' : 'Добавить в корзину'}
+              title={product.isConfigurable ? 'Выбрать комплектацию' : 'Добавить в корзину'}
+            >
+              {product.isConfigurable ? <Sliders size={16} /> : <ShoppingCart size={17} />}
+            </button>
+          </div>
         </div>
       </div>
     </div>

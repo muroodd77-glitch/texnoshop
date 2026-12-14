@@ -71,23 +71,33 @@ function buildMainKeyboard() {
     inline_keyboard: [
       [
         {
-          text: '🛍 Открыть магазин (Mini App)',
+          text: '⚡ Открыть TEXNO SHOP (Mini App)',
           web_app: { url: MINI_APP_URL },
         },
       ],
       [
         {
-          text: '📱 Выбрать iPhone 16',
-          web_app: { url: `${MINI_APP_URL}/product/1` },
+          text: '📱 Apple iPhone (11–18)',
+          web_app: { url: `${MINI_APP_URL}/category/apple-iphone` },
         },
         {
-          text: '🔥 Обзор iPhone',
-          web_app: { url: `${MINI_APP_URL}/iphone-review` },
+          text: '💻 MacBook M1–M4',
+          web_app: { url: `${MINI_APP_URL}/category/macbook` },
         },
       ],
       [
         {
-          text: '📦 Каталог товаров',
+          text: '📲 Samsung Galaxy',
+          web_app: { url: `${MINI_APP_URL}/category/samsung` },
+        },
+        {
+          text: '🎮 PlayStation / Xbox',
+          web_app: { url: `${MINI_APP_URL}/category/gaming-consoles` },
+        },
+      ],
+      [
+        {
+          text: '📦 Весь каталог электроники',
           web_app: { url: `${MINI_APP_URL}/catalog` },
         },
       ],
@@ -99,7 +109,7 @@ function buildMainKeyboard() {
 app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
-    service: 'styleshop-telegram-webhook-bot',
+    service: 'texnoshop-telegram-webhook-bot',
     miniAppUrl: MINI_APP_URL,
     webhookUrl: PUBLIC_BASE_URL ? `${PUBLIC_BASE_URL}/webhook` : 'not-configured',
     botConfigured: Boolean(BOT_TOKEN),
@@ -134,14 +144,19 @@ app.post('/webhook', async (req, res) => {
       try {
         const order = JSON.parse(message.web_app_data.data);
         const itemsText = (order.items || [])
-          .map((i) => `• ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ''} × ${i.quantity} — ${i.price * i.quantity} ₽`)
+          .map(
+            (i) =>
+              `• ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ''} × ${i.quantity} — ${
+                i.price * i.quantity
+              } ₽`
+          )
           .join('\n');
 
         await tgCall('sendMessage', {
           chat_id: chatId,
           parse_mode: 'HTML',
           text:
-            `✅ <b>Заказ принят в StyleShop!</b>\n\n` +
+            `✅ <b>Заказ принят в TEXNO SHOP!</b>\n\n` +
             `${itemsText}\n\n` +
             `💰 <b>Итого:</b> ${order.totalPrice} ₽`,
         });
@@ -157,9 +172,9 @@ app.post('/webhook', async (req, res) => {
         parse_mode: 'HTML',
         text:
           `Привет, <b>${firstName}</b>! 👋\n\n` +
-          `Добро пожаловать в <b>StyleShop</b> — магазин флагманской электроники, одежды и аксессуаров.\n\n` +
-          `🔥 <b>Топ недели:</b> Apple iPhone 16 Series с выбором модели и памяти.\n` +
-          `Нажмите кнопку ниже, чтобы открыть полноценный <b>Mini App</b> прямо внутри Telegram:`,
+          `Добро пожаловать в <b>TEXNO SHOP</b> — современный магазин электроники и техники.\n\n` +
+          `📱 <b>В каталоге:</b> iPhone (11 – 18 Pro Max), MacBook M1–M4, Samsung Galaxy, iPad, Watch, AirPods, PlayStation, Xbox и мониторы.\n` +
+          `Нажмите кнопку ниже, чтобы открыть полноценный <b>Mini App</b>:`,
         reply_markup: buildMainKeyboard(),
       });
     } else if (text.startsWith('/iphone')) {
@@ -167,12 +182,39 @@ app.post('/webhook', async (req, res) => {
         chat_id: chatId,
         parse_mode: 'HTML',
         text:
-          `📱 <b>Apple iPhone 16 / 16 Pro / 16 Pro Max</b>\n\n` +
-          `Выберите модель, объём памяти (от 128 ГБ до 1 ТБ) и цвет прямо в конфигураторе, а также читайте наш подробный обзор новинки!`,
+          `📱 <b>Каталог Apple iPhone в TEXNO SHOP</b>\n\n` +
+          `Все поколения от iPhone 11 до iPhone 17 Pro Max, а также предварительные карты линейки iPhone 18 с конфигуратором памяти и цвета.`,
         reply_markup: {
           inline_keyboard: [
-            [{ text: '⚙️ Конфигуратор iPhone', web_app: { url: `${MINI_APP_URL}/product/1` } }],
-            [{ text: '📖 Читать обзор iPhone 16 Pro Max', web_app: { url: `${MINI_APP_URL}/iphone-review` } }],
+            [{ text: '📱 Открыть раздел iPhone', web_app: { url: `${MINI_APP_URL}/category/apple-iphone` } }],
+            [{ text: '⚙️ Конфигуратор iPhone 17 Pro', web_app: { url: `${MINI_APP_URL}/product/3` } }],
+            [{ text: '📖 Гид по линейке iPhone', web_app: { url: `${MINI_APP_URL}/iphone-review` } }],
+          ],
+        },
+      });
+    } else if (text.startsWith('/macbook')) {
+      await tgCall('sendMessage', {
+        chat_id: chatId,
+        parse_mode: 'HTML',
+        text:
+          `💻 <b>Apple MacBook Air и Pro (M1, M2, M3, M4)</b>\n\n` +
+          `Выберите диагональ 13" / 14" / 15" / 16", объём ОЗУ и SSD в нашем конфигураторе:`,
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '💻 Каталог MacBook', web_app: { url: `${MINI_APP_URL}/category/macbook` } }],
+          ],
+        },
+      });
+    } else if (text.startsWith('/samsung')) {
+      await tgCall('sendMessage', {
+        chat_id: chatId,
+        parse_mode: 'HTML',
+        text:
+          `📲 <b>Samsung Galaxy S, Z Fold, Z Flip и A-серия</b>\n\n` +
+          `Оригинальные смартфоны, планшеты Tab и часы Galaxy Watch с выбором комплектации:`,
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '📲 Каталог Samsung', web_app: { url: `${MINI_APP_URL}/category/samsung` } }],
           ],
         },
       });
@@ -180,10 +222,10 @@ app.post('/webhook', async (req, res) => {
       await tgCall('sendMessage', {
         chat_id: chatId,
         parse_mode: 'HTML',
-        text: '📦 Откройте полный каталог StyleShop с фильтрами, поиском и корзиной:',
+        text: '📦 Откройте полный каталог электроники TEXNO SHOP с 19 категориями, фильтрами и корзиной:',
         reply_markup: {
           inline_keyboard: [
-            [{ text: '🛍 Перейти в каталог', web_app: { url: `${MINI_APP_URL}/catalog` } }],
+            [{ text: '⚡ Перейти в каталог', web_app: { url: `${MINI_APP_URL}/catalog` } }],
           ],
         },
       });
@@ -192,16 +234,18 @@ app.post('/webhook', async (req, res) => {
         chat_id: chatId,
         parse_mode: 'HTML',
         text:
-          `<b>Доступные команды:</b>\n` +
+          `<b>Доступные команды TEXNO SHOP:</b>\n` +
           `/start — Главное меню и запуск Mini App\n` +
-          `/iphone — Выбор iPhone и обзор новинки\n` +
-          `/catalog — Открыть каталог товаров\n` +
+          `/iphone — Линейка iPhone от 11 до 18 Pro Max\n` +
+          `/macbook — Ноутбуки MacBook M1–M4\n` +
+          `/samsung — Смартфоны Samsung Galaxy\n` +
+          `/catalog — Открыть каталог (19 категорий)\n` +
           `/help — Справка`,
       });
     } else {
       await tgCall('sendMessage', {
         chat_id: chatId,
-        text: 'Используйте кнопки ниже, чтобы открыть магазин StyleShop Mini App:',
+        text: 'Выберите нужный раздел TEXNO SHOP Mini App:',
         reply_markup: buildMainKeyboard(),
       });
     }
@@ -213,24 +257,39 @@ app.post('/webhook', async (req, res) => {
 // === API эндпоинт для уведомлений о заказах из Mini App ===
 app.post('/api/miniapp-order', async (req, res) => {
   try {
-    const { customerName, customerPhone, shippingAddress, items, totalPrice, telegramUserId, initData } = req.body;
+    const {
+      orderId,
+      customerName,
+      customerPhone,
+      shippingAddress,
+      items,
+      totalPrice,
+      telegramUserId,
+      initData,
+    } = req.body;
 
     if (initData && BOT_TOKEN && !verifyTelegramInitData(initData)) {
       return res.status(403).json({ error: 'Invalid Telegram initData signature' });
     }
 
     const lines = (items || [])
-      .map((i) => `• ${i.name}${i.variantLabel ? ` [${i.variantLabel}]` : ''} × ${i.quantity} — ${new Intl.NumberFormat('ru-RU').format(i.price * i.quantity)} ₽`)
+      .map(
+        (i) =>
+          `• ${i.name}${i.variantLabel ? ` [${i.variantLabel}]` : ''} × ${i.quantity} — ${new Intl.NumberFormat(
+            'ru-RU'
+          ).format(i.price * i.quantity)} ₽`
+      )
       .join('\n');
 
     const formattedTotal = new Intl.NumberFormat('ru-RU').format(totalPrice || 0);
+    const shortId = orderId ? ` #${String(orderId).slice(0, 8)}` : '';
 
     if (telegramUserId && BOT_TOKEN) {
       await tgCall('sendMessage', {
         chat_id: telegramUserId,
         parse_mode: 'HTML',
         text:
-          `🎉 <b>Ваш заказ в StyleShop оформлен!</b>\n\n` +
+          `🎉 <b>Ваш заказ${shortId} в TEXNO SHOP оформлен!</b>\n\n` +
           `👤 Получатель: ${customerName}\n` +
           `📞 Телефон: ${customerPhone}\n` +
           `📍 Адрес: ${shippingAddress}\n\n` +
@@ -244,7 +303,7 @@ app.post('/api/miniapp-order', async (req, res) => {
         chat_id: ADMIN_CHAT_ID,
         parse_mode: 'HTML',
         text:
-          `🛒 <b>Новый заказ из Mini App!</b>\n\n` +
+          `🛒 <b>Новый заказ${shortId} в TEXNO SHOP!</b>\n\n` +
           `👤 ${customerName} (${customerPhone})\n` +
           `📍 ${shippingAddress}\n\n` +
           `${lines}\n\n` +
@@ -290,7 +349,7 @@ async function registerWebhookIfConfigured() {
     await tgCall('setChatMenuButton', {
       menu_button: {
         type: 'web_app',
-        text: 'Магазин',
+        text: 'TEXNO SHOP',
         web_app: { url: MINI_APP_URL },
       },
     });
@@ -299,6 +358,6 @@ async function registerWebhookIfConfigured() {
 }
 
 app.listen(PORT, '0.0.0.0', async () => {
-  console.log(`🚀 StyleShop Bot + Mini App server running on port ${PORT}`);
+  console.log(`🚀 TEXNO SHOP Bot + Mini App server running on port ${PORT}`);
   await registerWebhookIfConfigured();
 });

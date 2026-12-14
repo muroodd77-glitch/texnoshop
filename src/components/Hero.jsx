@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Smartphone, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Cpu, Smartphone, ShieldCheck, Zap, Laptop } from 'lucide-react';
 
 export default function Hero() {
   return (
@@ -12,82 +12,85 @@ export default function Hero() {
       <div className="container hero-inner">
         <div className="hero-content animate-in">
           <div className="hero-badge">
-            <Sparkles size={16} />
-            <span>Флагманы Apple 2026 &amp; Telegram Mini App</span>
+            <Cpu size={15} />
+            <span>TEXNO SHOP · Электроника 2026 &amp; Telegram Mini App</span>
           </div>
           <h1 className="hero-title">
-            Технологии и стиль <span className="gradient-text">нового уровня</span>
+            Флагманская электроника <span className="gradient-text">без компромиссов</span>
           </h1>
           <p className="hero-description">
-            Новый iPhone 16 Pro Max с выбором модели и памяти, техника Apple, дизайнерская одежда и
-            аксессуары с быстрой доставкой и поддержкой Telegram-бота.
+            Полный модельный ряд iPhone от 11 до 18 Pro Max, ноутбуки MacBook на Apple Silicon M1–M4,
+            смартфоны Samsung Galaxy, игровые приставки и оригинальные аксессуары в одном приложении.
           </p>
 
           <div className="hero-cta-group">
             <Link to="/catalog" className="btn btn-primary btn-lg">
-              Перейти в каталог
-              <ArrowRight size={20} />
+              Весь каталог техники
+              <ArrowRight size={19} />
             </Link>
-            <Link to="/iphone-review" className="btn btn-outline btn-lg hero-secondary-btn">
-              <Smartphone size={19} />
-              Обзор iPhone 16 Pro
+            <Link to="/category/apple-iphone" className="btn btn-outline btn-lg hero-secondary-btn">
+              <Smartphone size={18} />
+              Линейка iPhone
+            </Link>
+            <Link to="/category/macbook" className="btn btn-outline btn-lg hero-secondary-btn">
+              <Laptop size={18} />
+              MacBook M1–M4
             </Link>
           </div>
 
           <div className="hero-stats">
             <div className="hero-stat">
-              <strong>15 000+</strong>
-              <span>Довольных клиентов</span>
+              <strong>19 категорий</strong>
+              <span>Только проверенная техника</span>
             </div>
             <div className="hero-stat">
-              <strong>100%</strong>
-              <span>Оригинал Apple &amp; брендов</span>
+              <strong>от iPhone 11</strong>
+              <span>до iPhone 17 / 18 (предв.)</span>
             </div>
             <div className="hero-stat">
               <strong>24/7</strong>
-              <span>Telegram Mini App</span>
+              <span>Заказ прямо в Telegram</span>
             </div>
           </div>
         </div>
 
-        <div className="hero-image animate-in" style={{ animationDelay: '0.12s' }}>
+        <div className="hero-image animate-in" style={{ animationDelay: '0.1s' }}>
           <div className="hero-showcase-stack">
-            <Link to="/product/1" className="hero-image-wrapper">
+            <Link to="/category/apple-iphone" className="hero-image-wrapper">
               <img
-                src="https://images.unsplash.com/photo-1696446701796-da61225697cc?w=700&h=700&fit=crop"
-                alt="Apple iPhone 16 Pro Max"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/IPhone_17%2C_Air%2C_17_Pro%2C_and_Pro_max.jpg/960px-IPhone_17%2C_Air%2C_17_Pro%2C_and_Pro_max.jpg"
+                alt="Линейка Apple iPhone 17 и 17 Pro в TEXNO SHOP"
                 loading="eager"
               />
               <div className="hero-image-decoration" />
               <div className="hero-card-label">
-                <span>Новинка · Выбор памяти</span>
-                <strong>iPhone 16 Series от 89 990 ₽</strong>
+                <span>Актуальная линейка Apple</span>
+                <strong>iPhone 17 / Air / Pro / Pro Max</strong>
               </div>
             </Link>
 
             <div className="hero-floating-chip hero-chip-top">
-              <Zap size={16} />
-              <span>A18 Pro · 120 Гц</span>
+              <Zap size={15} />
+              <span>Выбор памяти и цвета</span>
             </div>
             <div className="hero-floating-chip hero-chip-bottom">
-              <ShieldCheck size={16} />
-              <span>Гарантия 1 год</span>
+              <ShieldCheck size={15} />
+              <span>Гарантия на технику 12 мес.</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Бегущая строка преимуществ */}
       <div className="promo-marquee">
         <div className="promo-marquee-track">
-          <span>🔥 ТОП НЕДЕЛИ: iPhone 16 Pro Max со скидкой до 20 000 ₽</span>
-          <span>⚡ Быстрая доставка по всей России от 1 дня</span>
-          <span>📱 Покупайте прямо в Telegram Mini App</span>
-          <span>🎧 Новая линейка Apple MacBook M4 и AirPods Max</span>
-          <span>🔥 ТОП НЕДЕЛИ: iPhone 16 Pro Max со скидкой до 20 000 ₽</span>
-          <span>⚡ Быстрая доставка по всей России от 1 дня</span>
-          <span>📱 Покупайте прямо в Telegram Mini App</span>
-          <span>🎧 Новая линейка Apple MacBook M4 и AirPods Max</span>
+          <span>📱 iPhone 11 – 17 Pro Max с конфигуратором памяти и цвета (+ предв. серия iPhone 18)</span>
+          <span>💻 MacBook Air и Pro на чипах Apple M1, M2, M3, M4</span>
+          <span>⚡ Samsung Galaxy S25 Ultra, Z Fold 6, Z Flip 6 и A-серия</span>
+          <span>🎮 Консоли PlayStation 5, Xbox Series X|S, мониторы 4K и аудиотехника</span>
+          <span>🚚 Быстрое оформление заказа прямо в Telegram Mini App</span>
+          <span>📱 iPhone 11 – 17 Pro Max с конфигуратором памяти и цвета (+ предв. серия iPhone 18)</span>
+          <span>💻 MacBook Air и Pro на чипах Apple M1, M2, M3, M4</span>
+          <span>⚡ Samsung Galaxy S25 Ultra, Z Fold 6, Z Flip 6 и A-серия</span>
         </div>
       </div>
     </section>

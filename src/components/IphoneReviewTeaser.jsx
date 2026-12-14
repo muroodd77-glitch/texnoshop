@@ -3,7 +3,12 @@ import { ArrowRight, Smartphone, Camera, BatteryCharging, Cpu } from 'lucide-rea
 import { iphoneReview } from '../data/iphoneReview';
 
 export default function IphoneReviewTeaser() {
-  const icons = [<Cpu size={20} />, <Camera size={20} />, <BatteryCharging size={20} />, <Smartphone size={20} />];
+  const icons = [
+    <Cpu size={19} key="cpu" />,
+    <Camera size={19} key="cam" />,
+    <BatteryCharging size={19} key="bat" />,
+    <Smartphone size={19} key="mob" />,
+  ];
 
   return (
     <section className="section review-teaser-section">
@@ -28,19 +33,19 @@ export default function IphoneReviewTeaser() {
 
             <div className="review-teaser-actions">
               <Link to="/iphone-review" className="btn btn-primary btn-lg">
-                Читать полный обзор
-                <ArrowRight size={20} />
+                Читать гид по iPhone
+                <ArrowRight size={19} />
               </Link>
-              <Link to="/product/1" className="btn btn-outline btn-lg">
-                Выбрать модель и память
+              <Link to="/category/apple-iphone" className="btn btn-outline btn-lg">
+                Весь каталог iPhone (11–18)
               </Link>
             </div>
           </div>
 
           <div className="review-teaser-visual">
-            <img src={iphoneReview.heroImage} alt="Обзор iPhone 16 Pro Max" />
+            <img src={iphoneReview.heroImage} alt="Линейка Apple iPhone 17" />
             <div className="review-score-badge">
-              <span>Оценка редакции</span>
+              <span>Рейтинг обзора</span>
               <strong>{iphoneReview.verdictScore}</strong>
             </div>
           </div>
