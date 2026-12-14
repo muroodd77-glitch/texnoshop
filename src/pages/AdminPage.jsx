@@ -29,6 +29,7 @@ import {
   ORDER_STATUS_META,
 } from '../services/catalogService';
 import { useToast } from '../context/ToastContext';
+import { formatPrice } from '../utils/formatPrice';
 
 const ADMIN_ENV_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || '';
 const ADMIN_SESSION_KEY = 'texnoshop-admin-unlocked';
@@ -123,8 +124,6 @@ export default function AdminPage({
     });
   }, [products, catFilter, search]);
 
-  const formatPrice = (val) => `${new Intl.NumberFormat('ru-RU').format(val || 0)} ₽`;
-
   const openNewProductForm = () => {
     const firstCat = categories[0] || { slug: 'apple-iphone', name: 'Apple iPhone' };
     setEditingProduct({
@@ -135,7 +134,7 @@ export default function AdminPage({
       categorySlug: firstCat.slug,
       category: firstCat.name,
       brand: 'Apple',
-      price: 49990,
+      price: 6990000,
       oldPrice: '',
       stock: 5,
       availabilityStatus: 'in_stock',
@@ -477,7 +476,7 @@ export default function AdminPage({
                       <tr>
                         <th>Товар / Артикул</th>
                         <th>Категория</th>
-                        <th>Цена (₽)</th>
+                        <th>Цена (сум)</th>
                         <th>Остаток</th>
                         <th>Статус</th>
                         <th>Действия</th>
@@ -840,7 +839,7 @@ export default function AdminPage({
                   />
                 </div>
                 <div className="form-group">
-                  <label>Цена (₽) *</label>
+                  <label>Цена (сум) *</label>
                   <input
                     type="number"
                     min="0"
@@ -850,7 +849,7 @@ export default function AdminPage({
                   />
                 </div>
                 <div className="form-group">
-                  <label>Старая цена (₽, если есть скидка)</label>
+                  <label>Старая цена (сум, если есть скидка)</label>
                   <input
                     type="number"
                     min="0"

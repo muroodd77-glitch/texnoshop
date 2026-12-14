@@ -1,11 +1,9 @@
 import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function CartDrawer({ open, onClose, onCheckout }) {
   const { cartItems, removeFromCart, updateQuantity, clearCart, totalPrice } = useCart();
-
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   return (
     <>

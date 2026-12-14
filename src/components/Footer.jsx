@@ -54,15 +54,15 @@ export default function Footer() {
             <div className="footer-contacts">
               <div className="footer-contact">
                 <MapPin size={16} />
-                <span>г. Москва, Багратионовский пр-д, д. 7 (шоурум)</span>
+                <span>г. Ташкент, ул. Амира Темура, д. 12 (шоурум)</span>
               </div>
               <div className="footer-contact">
                 <Phone size={16} />
-                <span>+7 (800) 555-35-35</span>
+                <span>+998 94 195 17 00</span>
               </div>
               <div className="footer-contact">
                 <Mail size={16} />
-                <span>info@texnoshop.ru</span>
+                <span>info@texnoshop.uz</span>
               </div>
               <div className="footer-contact">
                 <Clock size={16} />

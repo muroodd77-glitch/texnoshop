@@ -146,9 +146,9 @@ app.post('/webhook', async (req, res) => {
         const itemsText = (order.items || [])
           .map(
             (i) =>
-              `• ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ''} × ${i.quantity} — ${
-                i.price * i.quantity
-              } ₽`
+              `• ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ''} × ${i.quantity} — ${new Intl.NumberFormat(
+                'ru-RU'
+              ).format(i.price * i.quantity)} сум`
           )
           .join('\n');
 
@@ -158,7 +158,7 @@ app.post('/webhook', async (req, res) => {
           text:
             `✅ <b>Заказ принят в TEXNO SHOP!</b>\n\n` +
             `${itemsText}\n\n` +
-            `💰 <b>Итого:</b> ${order.totalPrice} ₽`,
+            `💰 <b>Итого:</b> ${new Intl.NumberFormat('ru-RU').format(order.totalPrice || 0)} сум`,
         });
       } catch (e) {
         console.error('Failed to parse web_app_data:', e);
@@ -277,7 +277,7 @@ app.post('/api/miniapp-order', async (req, res) => {
         (i) =>
           `• ${i.name}${i.variantLabel ? ` [${i.variantLabel}]` : ''} × ${i.quantity} — ${new Intl.NumberFormat(
             'ru-RU'
-          ).format(i.price * i.quantity)} ₽`
+          ).format(i.price * i.quantity)} сум`
       )
       .join('\n');
 
@@ -294,7 +294,7 @@ app.post('/api/miniapp-order', async (req, res) => {
           `📞 Телефон: ${customerPhone}\n` +
           `📍 Адрес: ${shippingAddress}\n\n` +
           `<b>Состав заказа:</b>\n${lines}\n\n` +
-          `💳 <b>Итого:</b> ${formattedTotal} ₽`,
+          `💳 <b>Итого:</b> ${formattedTotal} сум`,
       });
     }
 
@@ -307,7 +307,7 @@ app.post('/api/miniapp-order', async (req, res) => {
           `👤 ${customerName} (${customerPhone})\n` +
           `📍 ${shippingAddress}\n\n` +
           `${lines}\n\n` +
-          `💰 <b>Сумма: ${formattedTotal} ₽</b>`,
+          `💰 <b>Сумма: ${formattedTotal} сум</b>`,
       });
     }
 

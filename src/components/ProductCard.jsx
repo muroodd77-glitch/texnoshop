@@ -14,6 +14,7 @@ import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 import { triggerHaptic } from '../utils/telegram';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function ProductCard({ product, onProductClick, index = 0 }) {
   const navigate = useNavigate();
@@ -62,8 +63,6 @@ export default function ProductCard({ product, onProductClick, index = 0 }) {
     e.stopPropagation();
     setImgIndex((prev) => (prev + 1) % gallery.length);
   };
-
-  const formatPrice = (price) => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   return (
     <div

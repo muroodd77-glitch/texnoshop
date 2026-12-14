@@ -3,6 +3,7 @@ import { X, CheckCircle, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { createOrder } from '../services/catalogService';
 import { getTelegramWebApp, notifyBotOrder, triggerHaptic } from '../utils/telegram';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function CheckoutModal({ open, onClose, onOrderCreated }) {
   const { cartItems, totalPrice, clearCart } = useCart();
@@ -27,8 +28,6 @@ export default function CheckoutModal({ open, onClose, onOrderCreated }) {
       }
     }
   }, [open]);
-
-  const formatPrice = (price) => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   const validate = () => {
     const errs = {};
@@ -174,7 +173,7 @@ export default function CheckoutModal({ open, onClose, onOrderCreated }) {
                   id="checkout-email"
                   name="email"
                   type="email"
-                  placeholder="client@texnoshop.ru"
+                  placeholder="client@texnoshop.uz"
                   value={form.email}
                   onChange={handleChange}
                 />
@@ -187,7 +186,7 @@ export default function CheckoutModal({ open, onClose, onOrderCreated }) {
                   id="checkout-phone"
                   name="phone"
                   type="tel"
-                  placeholder="+7 (999) 123-45-67"
+                  placeholder="+998 94 195 17 00"
                   value={form.phone}
                   onChange={handleChange}
                 />
@@ -200,7 +199,7 @@ export default function CheckoutModal({ open, onClose, onOrderCreated }) {
                   id="checkout-address"
                   name="address"
                   type="text"
-                  placeholder="г. Москва, ул. Тверская, д. 12, кв. 5"
+                  placeholder="г. Ташкент, ул. Амира Темура, д. 12"
                   value={form.address}
                   onChange={handleChange}
                 />

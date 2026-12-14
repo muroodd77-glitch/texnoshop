@@ -42,21 +42,21 @@ export default function ContactsPage() {
                 <MapPin size={20} />
                 <div>
                   <strong>Шоурум и самовывоз</strong>
-                  <span>г. Москва, Багратионовский пр-д, д. 7</span>
+                  <span>г. Ташкент, ул. Амира Темура, д. 12</span>
                 </div>
               </div>
               <div className="contacts-item">
                 <Phone size={20} />
                 <div>
-                  <strong>Горячая линия</strong>
-                  <span>+7 (800) 555-35-35</span>
+                  <strong>Телефон и поддержка</strong>
+                  <span>+998 94 195 17 00</span>
                 </div>
               </div>
               <div className="contacts-item">
                 <Mail size={20} />
                 <div>
                   <strong>Email</strong>
-                  <span>info@texnoshop.ru</span>
+                  <span>info@texnoshop.uz</span>
                 </div>
               </div>
               <div className="contacts-item">

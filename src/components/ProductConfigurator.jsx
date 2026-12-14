@@ -12,6 +12,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { triggerHaptic } from '../utils/telegram';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function ProductConfigurator({ product, compact = false, onBuyNow }) {
   const { addToCart } = useCart();
@@ -86,8 +87,6 @@ export default function ProductConfigurator({ product, compact = false, onBuyNow
     finalOldPrice && finalOldPrice > finalPrice
       ? Math.round(((finalOldPrice - finalPrice) / finalOldPrice) * 100)
       : 0;
-
-  const formatPrice = (val) => `${new Intl.NumberFormat('ru-RU').format(val)} ₽`;
 
   const handleModelSelect = (modelId) => {
     setSelectedModelId(modelId);

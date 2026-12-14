@@ -20,6 +20,7 @@ import { useToast } from '../context/ToastContext';
 import ProductConfigurator from '../components/ProductConfigurator';
 import ProductCard from '../components/ProductCard';
 import { getProductByIdOrSlug } from '../services/catalogService';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function ProductPage({ products = [], onProductClick, onBuyNow }) {
   const { id } = useParams();
@@ -59,8 +60,6 @@ export default function ProductPage({ products = [], onProductClick, onBuyNow })
   const related = products
     .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
     .slice(0, 4);
-
-  const formatPrice = (val) => `${new Intl.NumberFormat('ru-RU').format(val)} ₽`;
 
   const handleBuyNowSimple = () => {
     addToCart(product);
@@ -264,7 +263,7 @@ export default function ProductPage({ products = [], onProductClick, onBuyNow })
             )}
 
             <div className="product-guarantees">
-              <div><Truck size={18} /> <span>Экспресс-доставка по Москве и отправка СДЭК по РФ</span></div>
+              <div><Truck size={18} /> <span>Экспресс-доставка по Ташкенту и отправка по всему Узбекистану</span></div>
               <div><ShieldCheck size={18} /> <span>Гарантия TEXNO SHOP 12 месяцев и проверка при получении</span></div>
               <div><Check size={18} /> <span>Сохранение выбранной конфигурации в корзине Telegram Mini App</span></div>
             </div>

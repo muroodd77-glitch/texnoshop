@@ -15,6 +15,7 @@ import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 import ProductConfigurator from './ProductConfigurator';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function ProductModal({ product, onClose, onBuyNow }) {
   const navigate = useNavigate();
@@ -36,8 +37,6 @@ export default function ProductModal({ product, onClose, onBuyNow }) {
       : 0;
   const isUnconfirmed =
     product.availabilityStatus === 'unconfirmed' || product.isConfirmed === false;
-
-  const formatPrice = (price) => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
 
   const handleAddToCart = () => {
     addToCart(product);
